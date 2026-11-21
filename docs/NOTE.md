@@ -1,0 +1,4 @@
+# Short note - what I did and why
+I built the app shell and routing for SkillUp Academy: a header/nav/main/footer shell, a hash router with five routes plus a not-found page, and views for courses, course detail, my learning and enrollment, using realistic data (six courses, PKR fees, seat counts, instructors).
+I chose hash routing and no framework so that the Task 2 service worker has a single entry page to cache and first load stays at about 6.5 KB gzipped. The cost is less clean URLs, recorded in the README.
+Bad input never crashes: unknown routes, bad course ids, invalid filters and empty form fields all show a clear message. 8 automated tests cover the main path and failure paths. I also added accessibility basics (skip link, focus management, labelled errors) because learners use many devices.

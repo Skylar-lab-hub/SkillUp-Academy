@@ -1,0 +1,12 @@
+{
+  "name": "skillup-academy-pwa",
+  "version": "0.1.0",
+  "description": "SkillUp Academy offline-ready PWA - Task 1: app shell and routing",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
