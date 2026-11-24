@@ -1,0 +1,40 @@
+{
+ "courseId": "uiux-120",
+ "updated": "2026-11-10",
+ "units": [
+  {
+   "title": "Unit 1: Understanding users",
+   "lessons": [
+    {
+     "title": "What UX designers do",
+     "minutes": 10
+    },
+    {
+     "title": "Interviews and personas",
+     "minutes": 22
+    },
+    {
+     "title": "Mapping a user journey",
+     "minutes": 18
+    }
+   ]
+  },
+  {
+   "title": "Unit 2: Designing screens",
+   "lessons": [
+    {
+     "title": "Sketching and wireframes",
+     "minutes": 20
+    },
+    {
+     "title": "Layout, colour and type",
+     "minutes": 24
+    },
+    {
+     "title": "Clickable prototype in Figma",
+     "minutes": 35
+    }
+   ]
+  }
+ ]
+}

@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f766e">
   <meta name="description" content="SkillUp Academy: online courses in web, data, design and security.">
   <title>SkillUp Academy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
@@ -17,8 +19,10 @@
       <a href="#/my-learning" data-nav="my-learning">My learning</a>
       <a href="#/enroll" data-nav="enroll">Enroll</a>
     </nav>
+    <span class="tools"><button id="install" class="ghost" type="button" hidden>Install app</button><button id="theme" class="ghost" type="button" aria-label="Switch colour theme">Theme</button></span>
   </header>
   <p id="net-status" class="net" role="status" hidden>You are offline. Pages you already opened still work.</p>
+  <p id="update" class="net" role="status" hidden>A new version of SkillUp Academy is ready. <button id="reload" class="ghost" type="button">Refresh</button></p>
   <main id="main" tabindex="-1" aria-live="polite"></main>
   <footer class="shell-footer">SkillUp Academy &middot; Support: help@skillup-academy.example &middot; Mon-Sat, 9am-6pm PKT</footer>
   <noscript><p class="notice">SkillUp Academy needs JavaScript to run.</p></noscript>

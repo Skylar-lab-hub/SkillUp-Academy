@@ -1,0 +1,11 @@
+{
+  "name": "SkillUp Academy",
+  "short_name": "SkillUp",
+  "description": "Online courses in web, data, design and security.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f9",
+  "theme_color": "#0f766e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

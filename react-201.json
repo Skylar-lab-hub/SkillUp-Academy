@@ -1,0 +1,40 @@
+{
+ "courseId": "react-201",
+ "updated": "2026-11-10",
+ "units": [
+  {
+   "title": "Unit 1: Thinking in components",
+   "lessons": [
+    {
+     "title": "Components and props",
+     "minutes": 16
+    },
+    {
+     "title": "State and events",
+     "minutes": 22
+    },
+    {
+     "title": "Lists, keys and forms",
+     "minutes": 25
+    }
+   ]
+  },
+  {
+   "title": "Unit 2: Routing and data",
+   "lessons": [
+    {
+     "title": "Client-side routing",
+     "minutes": 20
+    },
+    {
+     "title": "Fetching and caching data",
+     "minutes": 28
+    },
+    {
+     "title": "Project: course dashboard",
+     "minutes": 40
+    }
+   ]
+  }
+ ]
+}

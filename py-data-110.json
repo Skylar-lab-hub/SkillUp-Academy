@@ -1,0 +1,40 @@
+{
+ "courseId": "py-data-110",
+ "updated": "2026-11-10",
+ "units": [
+  {
+   "title": "Unit 1: Python essentials",
+   "lessons": [
+    {
+     "title": "Setting up Python and notebooks",
+     "minutes": 14
+    },
+    {
+     "title": "Lists, dicts and loops",
+     "minutes": 20
+    },
+    {
+     "title": "Reading CSV files",
+     "minutes": 18
+    }
+   ]
+  },
+  {
+   "title": "Unit 2: Exploring data",
+   "lessons": [
+    {
+     "title": "DataFrames with pandas",
+     "minutes": 26
+    },
+    {
+     "title": "Cleaning missing values",
+     "minutes": 24
+    },
+    {
+     "title": "Charting enrolment trends",
+     "minutes": 30
+    }
+   ]
+  }
+ ]
+}

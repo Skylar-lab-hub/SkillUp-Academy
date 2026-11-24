@@ -6,6 +6,8 @@
   "private": true,
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "measure": "node scripts/measure.mjs",
     "test": "node --test tests/*.test.js"
   },
   "engines": { "node": ">=18" }
