@@ -97,9 +97,12 @@ scripts/serve.mjs   static dev server
 ## Run it
 ```bash
 npm start       # http://localhost:5173  (service workers need localhost or HTTPS)
-npm test        # 15 tests
+npm test        # 17 tests
 npm run measure # size of what gets cached
 ```
+
+## Where it is wired
+`index.html` loads `src/main.js`, which imports `registerSW, applyUpdate, downloadCourse, removeCourse, isDownloaded` from `src/offline.js` and calls them (registration at the bottom of `main.js`, download button handler and syllabus loading above it). `tests/wiring.test.js` fails if this link is ever broken.
 
 ## How to check it
 1. Open the site, then DevTools > Application > Service Workers: `sw.js` is *activated*. Cache Storage shows `skillup-shell-v2`.

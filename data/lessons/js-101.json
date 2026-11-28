@@ -1,0 +1,40 @@
+{
+ "courseId": "js-101",
+ "updated": "2026-11-10",
+ "units": [
+  {
+   "title": "Unit 1: Getting started",
+   "lessons": [
+    {
+     "title": "How the web runs your code",
+     "minutes": 12
+    },
+    {
+     "title": "Variables, types and operators",
+     "minutes": 18
+    },
+    {
+     "title": "Functions and scope",
+     "minutes": 22
+    }
+   ]
+  },
+  {
+   "title": "Unit 2: Working with data",
+   "lessons": [
+    {
+     "title": "Arrays and objects",
+     "minutes": 20
+    },
+    {
+     "title": "Loops and array methods",
+     "minutes": 24
+    },
+    {
+     "title": "Mini project: grade calculator",
+     "minutes": 35
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "courseId": "pwa-310",
+ "updated": "2026-11-10",
+ "units": [
+  {
+   "title": "Unit 1: Foundations",
+   "lessons": [
+    {
+     "title": "What makes an app progressive",
+     "minutes": 12
+    },
+    {
+     "title": "Service worker lifecycle",
+     "minutes": 24
+    },
+    {
+     "title": "Caching strategies compared",
+     "minutes": 28
+    }
+   ]
+  },
+  {
+   "title": "Unit 2: Resilience",
+   "lessons": [
+    {
+     "title": "Offline fallbacks",
+     "minutes": 20
+    },
+    {
+     "title": "Update flows without surprises",
+     "minutes": 22
+    },
+    {
+     "title": "Background sync for forms",
+     "minutes": 30
+    }
+   ]
+  }
+ ]
+}

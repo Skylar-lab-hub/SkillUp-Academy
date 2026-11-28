@@ -1,0 +1,40 @@
+{
+ "courseId": "sec-250",
+ "updated": "2026-11-10",
+ "units": [
+  {
+   "title": "Unit 1: How attacks work",
+   "lessons": [
+    {
+     "title": "The OWASP Top 10 at a glance",
+     "minutes": 15
+    },
+    {
+     "title": "Injection and how to stop it",
+     "minutes": 26
+    },
+    {
+     "title": "Cross-site scripting labs",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "title": "Unit 2: Defending apps",
+   "lessons": [
+    {
+     "title": "Authentication and sessions",
+     "minutes": 24
+    },
+    {
+     "title": "Secure headers and HTTPS",
+     "minutes": 18
+    },
+    {
+     "title": "Lab: fix the weak app",
+     "minutes": 40
+    }
+   ]
+  }
+ ]
+}
