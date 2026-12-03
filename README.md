@@ -1,6 +1,6 @@
 # SkillUp Academy PWA
 
-Progress: **Task 1** app shell and routing (done) - **Task 2** service worker and offline cache (done, see the Task 2 section) - Tasks 3-6 to follow.
+Progress: **Task 1** app shell and routing (done) - **Task 2** service worker and offline cache (done, see the Task 2 section) - **Task 3** install prompt and icons (done, see the Task 3 section) - Tasks 4-6 to follow.
 
 ## Task 1: App shell and routing
 
@@ -73,7 +73,7 @@ scripts/serve.mjs   static dev server
 
 ## Known limits / next steps
 - Enrollment is not sent anywhere yet; Task 4 queues it with Background Sync.
-- Polished PNG/maskable icons and the install-prompt flow are Task 3; background sync for the enrollment form is Task 4.
+- Background sync for the enrollment form is Task 4.
 - Sample data is hard-coded in `data.js`; it will move to a cached JSON API.
 
 ## Advanced features (added after the base shell)
@@ -88,7 +88,7 @@ scripts/serve.mjs   static dev server
 # Task 2: Service worker and offline cache
 
 ## What it does
-- **Precaches the app shell** (12 files, 14 KB gzipped) on the first visit, so every page opens with no connection.
+- **Precaches the app shell** (now 16 files, 27.7 KB gzipped, see Task 3) on the first visit, so every page opens with no connection.
 - **Course syllabus** (`data/lessons/<course>.json`, six courses with real lesson titles and durations) is loaded on each course page. Online it is fetched fresh; offline it comes from the saved copy.
 - **Download for offline** button on each course page saves that syllabus on the learner's device, and **Remove download** deletes it.
 - **Safe updates**: a new version waits in the background and a "Refresh" bar appears; the page never changes under a learner mid-lesson.
@@ -147,3 +147,73 @@ The whole offline app stays far below browser storage limits, and a typical lear
 ## Known limits
 - The published single-file demo cannot register a service worker; run `npm start` to see offline mode.
 - Enrollment submitted while offline is not queued yet. That is Task 4 (Background Sync).
+
+
+---
+
+# Task 3: Install prompt and icons
+
+## What it does
+- **Real icons**: `icon-192.png`, `icon-512.png`, a separate **maskable** `icon-maskable-512.png` (art kept inside the safe zone so Android's circle or squircle masks never crop it), `apple-touch-icon.png` (180 px, for iPhone/iPad Home Screens), `favicon-32.png`, plus the SVG. Drawn by `scripts/make-icons.py` (Pillow); the PNGs are committed.
+- **Manifest upgrade** (`manifest.webmanifest`): stable `id`, `start_url` with `?source=pwa`, `display_override`, `categories: education`, and two **app shortcuts** ("My learning", "Browse courses") that appear on long-press of the installed icon.
+- **Install nudge** (`src/install.js`, wired in `src/main.js`): a small banner that appears only when it makes sense.
+  - Chrome/Edge/Android: one-tap **Install** using the browser's install event.
+  - iPhone/iPad Safari has no install API, so the banner shows the steps instead (*Share > Add to Home Screen*).
+  - Hidden if the app is already installed or running standalone.
+- **Header "Install app" button** stays available whenever install is possible, even during the cooldown.
+
+## When the nudge appears
+Not on the first visit. It shows on the **second visit**, or immediately after the learner **saves a course or enrolls**, whichever comes first, after a 4 second pause so they can look around. "Not now" (or cancelling the browser dialog) silences it for **14 days**. Accepting hides it for good.
+
+## Run it
+```bash
+npm start       # http://localhost:5173
+npm test        # 23 tests
+npm run measure # cache size
+```
+
+## How to check it
+1. Chrome DevTools > **Application > Manifest**: no errors or warnings, all icons preview, "Installability" says the page can be installed. Use *Show only the minimum safe area for maskable icons* to see the maskable icon is not cropped.
+2. Reload once (second visit), wait 4 seconds: the install banner appears. Click **Install**: the browser dialog opens; the app then opens in its own window and the banner and header button disappear.
+3. Click **Not now**, reload: no banner for 14 days. The header **Install app** button still works.
+4. First-visit rule: Application > Storage > clear site data, reload once: no banner. Save a course (the Save button): the banner appears within a moment. To re-test, delete the `skillup.install` key in Local Storage.
+5. Failure case: in the console run `localStorage.setItem('skillup.install','garbage')` and reload: the app starts normally and treats it as a new visitor.
+6. iPhone/iPad (Safari): the banner shows the Share > Add to Home Screen steps. After adding, the icon on the Home Screen is the SkillUp icon.
+7. Long-press the installed icon on Android/desktop: "My learning" and "Browse courses" shortcuts open the right page.
+
+## Decision and trade-off
+**Decision: don't show the browser's install prompt as soon as it fires. Hold it, and show our own banner after the learner has shown interest (second visit, or saved/enrolled), with a 14-day cooldown after "Not now".**
+
+Why: a learner who has just enrolled or come back is the person who will actually open the app daily, and a prompt on the very first page view is usually dismissed by reflex. Browsers also become less willing to prompt after repeated dismissals, so asking at the right moment protects the future chance to ask.
+
+Trade-offs:
+- Fewer total prompts means some people who would have tapped Install on first sight never see it until visit two. The always-visible header button covers those who want to install immediately.
+- The rules (visit count, cooldown) live in `localStorage`. Clearing site data resets them, which is acceptable: worst case the nudge shows again.
+- On iOS we can only describe the steps, not trigger install, so conversion there depends on the learner following the instructions.
+
+Secondary decision: separate `any` and `maskable` PNG files instead of one file marked `"any maskable"`. It costs one extra 10 KB file, but a combined icon is either cropped by masks or shown with wasted padding on normal icon grids.
+
+Secondary decision: the two 512 px icons are **not** precached. The browser fetches them once at install time, when the learner is online. Precaching them would have grown the first-visit cache from 27.7 KB to 54.7 KB gzipped for no offline benefit (PNGs do not compress further).
+
+## Measurements
+| Asset | Size |
+|---|---|
+| `icon-192.png` | 6.9 KB |
+| `icon-512.png` | 19.6 KB |
+| `icon-maskable-512.png` | 10.3 KB |
+| `apple-touch-icon.png` | 3.2 KB |
+| `favicon-32.png` | 1.3 KB |
+| Precache (16 files, first visit) | 54.2 KB raw, **27.7 KB gzip** (was 14.0 KB before the icons) |
+
+Cache version bumped to `v3` so existing users receive the new files through the Refresh bar from Task 2.
+
+## Tests (Task 3)
+- `tests/install.test.js`: main path, nudge waits on the first visit, shows on visit two or after saving/enrolling, and shows iOS steps on iPhone; failure path, cooldown, already installed, unsupported browser and corrupt storage never nag or crash; platform detection (iPhone, iPad posing as a Mac, Android).
+- `tests/manifest.test.js`: main path, manifest fields, every PNG is a real PNG with the declared size, 192/512/maskable present; failure guard, every shortcut URL resolves to a real route and every icon file exists.
+- `tests/wiring.test.js`: `src/main.js` imports and calls the install functions and listens for `beforeinstallprompt` and `appinstalled`.
+- The browser's own install dialog needs a real browser: see the manual steps above.
+
+## Known limits
+- No `screenshots` in the manifest yet; Chrome's richer install dialog needs real device screenshots, which I did not fabricate.
+- Tested by unit tests and static checks here; run the manual steps on a real Android phone and an iPhone before launch.
+- Enrollment submitted offline is still not queued. That is Task 4.

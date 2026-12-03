@@ -8,6 +8,12 @@
   <title>SkillUp Academy</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SkillUp">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
@@ -24,6 +30,11 @@
   <p id="net-status" class="net" role="status" hidden>You are offline. Pages you already opened still work.</p>
   <p id="update" class="net" role="status" hidden>A new version of SkillUp Academy is ready. <button id="reload" class="ghost" type="button">Refresh</button></p>
   <main id="main" tabindex="-1" aria-live="polite"></main>
+  <aside id="install-banner" class="install" role="dialog" aria-labelledby="ib-t" hidden>
+    <img src="icon-192.png" alt="" width="48" height="48">
+    <div><strong id="ib-t"></strong><p id="ib-msg"></p></div>
+    <span class="ib-actions"><button id="ib-go" class="btn" type="button"></button><button id="ib-no" class="ghost" type="button">Not now</button></span>
+  </aside>
   <footer class="shell-footer">SkillUp Academy &middot; Support: help@skillup-academy.example &middot; Mon-Sat, 9am-6pm PKT</footer>
   <noscript><p class="notice">SkillUp Academy needs JavaScript to run.</p></noscript>
   <script type="module" src="src/main.js"></script>

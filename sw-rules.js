@@ -1,13 +1,14 @@
 // Pure caching rules, shared by sw.js and the unit tests (no browser APIs here).
 (function (root) {
-  const VERSION = 'v2';   // bump on every release: it renames the shell cache, so old files are dropped
+  const VERSION = 'v3';   // bump on every release: it renames the shell cache, so old files are dropped
   const CACHES = {
     shell: `skillup-shell-${VERSION}`,   // app files, replaced each release
     data: `skillup-data-${VERSION}`,     // lessons seen while browsing, replaced each release
     courses: 'skillup-courses-v1',       // lessons the learner chose to download: survives releases
   };
   const SHELL = ['index.html', 'manifest.webmanifest', 'icon.svg', 'src/styles.css', 'src/main.js', 'src/router.js', 'src/views.js',
-    'src/validate.js', 'src/data.js', 'src/store.js', 'src/offline.js', 'src/lessons.js'];
+    'src/validate.js', 'src/data.js', 'src/store.js', 'src/offline.js', 'src/lessons.js', 'src/install.js',
+    'icon-192.png', 'apple-touch-icon.png', 'favicon-32.png'];
   const LESSON_RE = /^data\/lessons\/[a-z0-9-]+\.json$/;
   const isLessonPath = (rel) => LESSON_RE.test(rel);
 

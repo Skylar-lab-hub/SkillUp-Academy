@@ -1,6 +1,7 @@
 import { resolve } from './router.js';
 import { validateEnrollment } from './validate.js';
-import { loadSaved, toggleSaved, loadTheme, saveTheme } from './store.js';
+import { loadSaved, toggleSaved, loadTheme, saveTheme, loadInstall, saveInstall } from './store.js';
+import { normalizeState, recordVisit, dismiss, markEngaged, markInstalled, detectPlatform, decide, installMessage } from './install.js';
 import { registerSW, applyUpdate, downloadCourse, removeCourse, isDownloaded } from './offline.js';
 import { fetchLessons } from './lessons.js';
 import * as v from './views.js';
@@ -66,6 +67,7 @@ document.addEventListener('submit', (e) => {
   const result = validateEnrollment(Object.fromEntries(new FormData(e.target)));
   enrollState = result.ok ? { done: result.values } : { values: result.values, errors: result.errors };
   render();
+  if (result.ok) onEngaged();   // a learner who just enrolled is the best moment to offer install
   // Task 4 replaces this with a queued, background-synced request.
 });
 
@@ -118,12 +120,54 @@ document.getElementById('theme').addEventListener('click', () => {
   saveTheme(root.dataset.theme);
 });
 
-// Install button (Chrome/Edge/Android) and offline support.
-let installEvent;
+// ---- Task 3: install prompt ----
+const banner = document.getElementById('install-banner');
 const installBtn = document.getElementById('install');
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; installBtn.hidden = false; });
-installBtn.addEventListener('click', async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent = null; installBtn.hidden = true; });
-window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+const goBtn = document.getElementById('ib-go');
+let installEvent, nudgeReady = false;
+let install = recordVisit(normalizeState(loadInstall()));
+saveInstall(install);
+
+const platformNow = () => detectPlatform({ ua: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints,
+  standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true });
+const remember = (next) => { install = next; saveInstall(install); };
+
+function showBanner(mode) {
+  const m = installMessage(mode);
+  if (!m) return;
+  document.getElementById('ib-t').textContent = m.title;
+  document.getElementById('ib-msg').textContent = m.text;
+  goBtn.textContent = m.action;
+  banner.dataset.mode = mode;
+  banner.hidden = false;
+}
+function refreshInstall() {
+  const platform = platformNow();
+  installBtn.hidden = platform === 'installed' || install.installed || !(installEvent || platform === 'ios');
+  if (!nudgeReady) return;
+  const d = decide(install, { platform, hasPrompt: !!installEvent, now: Date.now() });
+  if (d.show) showBanner(d.mode); else banner.hidden = true;
+}
+async function runInstall() {
+  if (!installEvent) return;
+  installEvent.prompt();
+  const { outcome } = await installEvent.userChoice;
+  installEvent = null;
+  remember(outcome === 'accepted' ? markInstalled(install) : dismiss(install, Date.now()));
+  banner.hidden = true;
+  refreshInstall();
+}
+const notNow = () => { remember(dismiss(install, Date.now())); banner.hidden = true; };
+function onEngaged() { remember(markEngaged(install)); refreshInstall(); }
+
+goBtn.addEventListener('click', () => (banner.dataset.mode === 'prompt' ? runInstall() : notNow()));
+document.getElementById('ib-no').addEventListener('click', notNow);
+installBtn.addEventListener('click', () => (installEvent ? runInstall() : showBanner('ios')));   // header button always works: explicit intent beats the cooldown
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; refreshInstall(); });
+window.addEventListener('appinstalled', () => { remember(markInstalled(install)); banner.hidden = true; refreshInstall(); });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-save]') && loadSaved().length) onEngaged(); });
+setTimeout(() => { nudgeReady = true; refreshInstall(); }, 4000);   // let the learner look around first
+refreshInstall();
 
 // ---- Task 2: offline cache ----
 let waitingReg;

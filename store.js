@@ -15,3 +15,7 @@ export function toggleSaved(id, s = globalThis.localStorage) {
 }
 export const loadTheme = (s = globalThis.localStorage) => { const t = read(s, THEME, null); return t === 'dark' || t === 'light' ? t : null; };
 export const saveTheme = (t, s = globalThis.localStorage) => write(s, THEME, t);
+
+const INSTALL = 'skillup.install';
+export const loadInstall = (s = globalThis.localStorage) => read(s, INSTALL, {});
+export const saveInstall = (state, s = globalThis.localStorage) => write(s, INSTALL, state);
